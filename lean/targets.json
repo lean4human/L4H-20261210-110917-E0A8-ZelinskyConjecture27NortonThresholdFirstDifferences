@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110917-E0A8-ZelinskyConjecture27NortonThresholdFirstDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_r$ be the $r$th prime, with $p_1=2$. For a real number $\\alpha>1$ and a positive integer $n$, define the Norton threshold length by\n$$\na_\\alpha(n)=\\min\\left\\{k\\in\\mathbb{Z}_{\\ge 1}:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>\\alpha\\right\\}.\n$$\n\nProve that for every real $\\alpha>1$ and every real $C>0$ there is a positive integer $N$ such that for every integer $n\\ge N$,\n$$\na_\\alpha(n+1)>a_\\alpha(n)+C.\n$$",
+          "title": "Zelinsky’s Conjecture 27 on first differences of Norton threshold lengths",
+          "value": "The conjecture asserts that moving the starting index one prime to the right eventually increases the required product length by more than any prescribed positive increment."
+        },
+        "zh": {
+          "statement": "设 $p_r$ 为第 $r$ 个素数，其中 $p_1=2$。对实数 $\\alpha>1$ 和正整数 $n$，定义 Norton 阈值长度\n$$\na_\\alpha(n)=\\min\\left\\{k\\in\\mathbb{Z}_{\\ge 1}:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>\\alpha\\right\\}.\n$$\n\n证明对任意实数 $\\alpha>1$ 和任意实数 $C>0$，都存在正整数 $N$，使每个整数 $n\\ge N$ 都满足\n$$\na_\\alpha(n+1)>a_\\alpha(n)+C.\n$$",
+          "title": "Zelinsky 猜想 27（Norton 阈值长度的一阶差分）",
+          "value": "该猜想断言，将起始位置向后移动一个素数后，首次越过阈值所需的长度最终会增加超过任意给定的正量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Printed p. 13 (PDF p. 13), Conjecture 27. The definition of the threshold length appears on printed p. 3.",
+        "path": "README.md",
+        "prior_credit": "Zelinsky credits Norton for the threshold length at α = 2 and poses the conjecture for every real α > 1. The cited TrureTuring declaration proves the full conjecture.\n\nZelinsky 将 α = 2 时的阈值长度归于 Norton，并对每个实数 α > 1 提出该猜想。所引 TrureTuring 声明证明了完整猜想。",
+        "revision": "0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
+        "sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785"
+      },
+      "state": "preparing",
+      "target_digest": "d25b029098ecd4e03576432533ea56e0d1b1fda689aaf0c8a20571455c77a864"
+    }
+  }
 }
