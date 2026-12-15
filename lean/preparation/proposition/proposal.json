@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_r$ be the $r$th prime, with $p_1=2$. For a real number $\\alpha>1$ and a positive integer $n$, define the Norton threshold length by",
+      "id": "prime-index",
+      "lean_fragment": "    ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k),\n      let q : ℝ := (Nat.nth Nat.Prime i : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_r$ be the $r$th prime, with $p_1=2$. For a real number $\\alpha>1$ and a positive integer $n$, define the Norton threshold length by\n$$\na_\\alpha(n)=\\min\\left\\{k\\in\\mathbb{Z}_{\\ge 1}:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>\\alpha\\right\\}.\n$$",
+      "id": "least-positive-crossing",
+      "lean_fragment": "noncomputable def zelinskyNorton27Threshold (α : ℝ) (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ α <\n    ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k),\n      let q : ℝ := (Nat.nth Nat.Prime i : ℝ)\n      q / (q - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold $\\alpha$ and increment $C$ are real, with $\\alpha>1$ and $C>0$. The indices $n,N$ and candidate lengths $k$ are positive integers. The cutoff $N$ may depend on $\\alpha$ and $C$, and the final inequality is taken in $\\mathbb{R}$.",
+      "id": "real-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : ℝ), 1 < α → ∀ (C : ℝ), 0 < C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $\\alpha>1$ and every real $C>0$ there is a positive integer $N$ such that for every integer $n\\ge N$,",
+      "id": "eventual-cutoff",
+      "lean_fragment": "  ∀ (α : ℝ), 1 < α → ∀ (C : ℝ), 0 < C →\n    ∀ᶠ n in atTop,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $\\alpha>1$ and every real $C>0$ there is a positive integer $N$ such that for every integer $n\\ge N$,\n$$\na_\\alpha(n+1)>a_\\alpha(n)+C.\n$$",
+      "id": "strict-first-difference",
+      "lean_fragment": "    ∀ᶠ n in atTop,\n      (zelinskyNorton27Threshold α n : ℝ) + C <\n        (zelinskyNorton27Threshold α (n + 1) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes eventual growth beyond each positive real increment for every fixed real threshold above one, with the cutoff chosen after both parameters.",
+      "credit": "Joshua Zelinsky posed Conjecture 27 in Integers 23 (2023), Article A13, p. 13. Page 3 links the threshold-two case to Norton and Zelinsky. The fixed later TrureTuring declaration supplies the formal proof.",
+      "motivation": "Norton threshold lengths measure the number of consecutive prime ratios needed to pass a threshold. Zelinsky asks how this length grows when the starting point moves to the next prime.",
+      "statement": "Let $p_r$ be the $r$th prime, with $p_1=2$. For a real number $\\alpha>1$ and a positive integer $n$, define the Norton threshold length by\n$$\na_\\alpha(n)=\\min\\left\\{k\\in\\mathbb{Z}_{\\ge 1}:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>\\alpha\\right\\}.\n$$\n\nProve that for every real $\\alpha>1$ and every real $C>0$ there is a positive integer $N$ such that for every integer $n\\ge N$,\n$$\na_\\alpha(n+1)>a_\\alpha(n)+C.\n$$",
+      "title": "Zelinsky’s Conjecture 27 on first differences of Norton threshold lengths"
+    },
+    "zh": {
+      "contribution": "命题形式化相邻阈值长度的差最终严格超过任意给定的正实数。截点在选定实阈值和增量之后确定。",
+      "credit": "Joshua Zelinsky 在《Integers》23 卷第 A13 篇（2023 年）第 13 页提出猜想 27。第 3 页把阈值为 2 的情形与 Norton 及 Zelinsky 的早期记法相联系。后来的形式证明引用固定版本的 TrureTuring 声明。",
+      "motivation": "Norton 阈值长度描述从指定素数起至少连乘多少个素数比才能越过阈值。Zelinsky 研究把起点移到下一个素数后，所需长度如何变化。",
+      "statement": "设 $p_r$ 为第 $r$ 个素数，其中 $p_1=2$。对实数 $\\alpha>1$ 和正整数 $n$，定义 Norton 阈值长度\n$$\na_\\alpha(n)=\\min\\left\\{k\\in\\mathbb{Z}_{\\ge 1}:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>\\alpha\\right\\}.\n$$\n\n证明对任意实数 $\\alpha>1$ 和任意实数 $C>0$，都存在正整数 $N$，使每个整数 $n\\ge N$ 都满足\n$$\na_\\alpha(n+1)>a_\\alpha(n)+C.\n$$",
+      "title": "Zelinsky 猜想 27（Norton 阈值长度的一阶差分）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110917-E0A8-ZelinskyConjecture27NortonThresholdFirstDifferences",
+  "review_scope": {
+    "boundary_cases": "One can raise the cutoff to at least one. The minimum only allows k at least one, and equality with the threshold does not count as a crossing.",
+    "correspondence": {
+      "conclusion": "For each allowed pair of real parameters, the later length strictly exceeds the earlier length plus C at every index on the resulting tail.",
+      "correspondence": "The zero-based half-open interval from n−1 to n−1+k represents the k terms from p_n through p_{n+k−1}. The natural atTop cutoff can be raised to at least one.",
+      "definitions": "Paper P_r becomes manuscript p_r. Lean takes the natural infimum of positive lengths whose product of exactly k consecutive real prime ratios strictly exceeds the threshold.",
+      "hypotheses": "Alpha and C are real with 1 < alpha and 0 < C. Positive integer indices and lengths implement the paper’s one-based prime enumeration.",
+      "reviewer": "site-review-7xGF9R26TKPeX20ErSdurMAYycSv9envwbBGvL14y2g",
+      "scope": "The target covers Conjecture 27 as stated. The p. 14 questions on attained values and second differences have their own exact locators.",
+      "source_statement": "Printed p. 13 states that for any alpha above one and positive C, the next length exceeds the current length plus C for sufficiently large n. Printed p. 3 defines this length."
+    },
+    "dependencies": "The translation uses the paper’s p. 3 definition and Mathlib’s prime enumeration, finite interval products, natural infimum, real casts and natural atTop filter.",
+    "domains": "Parameters and the comparison are real. Prime indices and lengths are natural, with the tail restricted to positive indices as in the source.",
+    "nonvacuity": "The hypotheses admit alpha = 2 and C = 1, natural tails are nonempty, and divergence of the reciprocal prime series ensures finite crossing lengths for every fixed start.",
+    "preparer": "site-publication-0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
+    "reviewer": "site-review-7xGF9R26TKPeX20ErSdurMAYycSv9envwbBGvL14y2g",
+    "source_sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785",
+    "target_digest": "d25b029098ecd4e03576432533ea56e0d1b1fda689aaf0c8a20571455c77a864"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Printed p. 13 (PDF p. 13), Conjecture 27. The definition of the threshold length appears on printed p. 3.",
+    "path": "README.md",
+    "prior_credit": "Zelinsky credits Norton for the threshold length at α = 2 and poses the conjecture for every real α > 1. The cited TrureTuring declaration proves the full conjecture.\n\nZelinsky 将 α = 2 时的阈值长度归于 Norton，并对每个实数 α > 1 提出该猜想。所引 TrureTuring 声明证明了完整猜想。",
+    "revision": "0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
+    "sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785"
+  },
+  "source_digest": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785",
+  "sources": {
+    "README.md": {
+      "sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators\n\n/-- The least positive length whose product of prime ratios strictly exceeds\n    the threshold. The initial prime has zero-based index n - 1. -/\nnoncomputable def zelinskyNorton27Threshold (α : ℝ) (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ α <\n    ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k),\n      let q : ℝ := (Nat.nth Nat.Prime i : ℝ)\n      q / (q - 1)}\n\n/-- Zelinsky's Conjecture 27. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : ℝ), 1 < α → ∀ (C : ℝ), 0 < C →\n    ∀ᶠ n in atTop,\n      (zelinskyNorton27Threshold α n : ℝ) + C <\n        (zelinskyNorton27Threshold α (n + 1) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d25b029098ecd4e03576432533ea56e0d1b1fda689aaf0c8a20571455c77a864"
+  },
+  "target_id": "proposition"
+}
