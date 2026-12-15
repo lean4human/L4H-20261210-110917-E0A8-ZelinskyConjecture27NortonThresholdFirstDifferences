@@ -24,6 +24,30 @@
           "value": "该猜想断言，将起始位置向后移动一个素数后，首次越过阈值所需的长度最终会增加超过任意给定的正量。"
         }
       },
+      "review": {
+        "boundary_cases": "One can raise the cutoff to at least one. The minimum only allows k at least one, and equality with the threshold does not count as a crossing.",
+        "correspondence": {
+          "conclusion": "For each allowed pair of real parameters, the later length strictly exceeds the earlier length plus C at every index on the resulting tail.",
+          "correspondence": "The zero-based half-open interval from n−1 to n−1+k represents the k terms from p_n through p_{n+k−1}. The natural atTop cutoff can be raised to at least one.",
+          "definitions": "Paper P_r becomes manuscript p_r. Lean takes the natural infimum of positive lengths whose product of exactly k consecutive real prime ratios strictly exceeds the threshold.",
+          "hypotheses": "Alpha and C are real with 1 < alpha and 0 < C. Positive integer indices and lengths implement the paper’s one-based prime enumeration.",
+          "reviewer": "site-review-7xGF9R26TKPeX20ErSdurMAYycSv9envwbBGvL14y2g",
+          "scope": "The target covers Conjecture 27 as stated. The p. 14 questions on attained values and second differences have their own exact locators.",
+          "source_statement": "Printed p. 13 states that for any alpha above one and positive C, the next length exceeds the current length plus C for sufficiently large n. Printed p. 3 defines this length."
+        },
+        "dependencies": "The translation uses the paper’s p. 3 definition and Mathlib’s prime enumeration, finite interval products, natural infimum, real casts and natural atTop filter.",
+        "domains": "Parameters and the comparison are real. Prime indices and lengths are natural, with the tail restricted to positive indices as in the source.",
+        "evidence": {
+          "audit_sha256": "2b10b45dd352dc1bee835ed680c4ee35c310b2f31c4fd856030dce514877bf2a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb317b6afb1ccca28f0a517d7003f3b4313a4d9940af73c99249cdf650fd675f"
+        },
+        "nonvacuity": "The hypotheses admit alpha = 2 and C = 1, natural tails are nonempty, and divergence of the reciprocal prime series ensures finite crossing lengths for every fixed start.",
+        "preparer": "site-publication-0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
+        "reviewer": "site-review-7xGF9R26TKPeX20ErSdurMAYycSv9envwbBGvL14y2g",
+        "source_sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785",
+        "target_digest": "d25b029098ecd4e03576432533ea56e0d1b1fda689aaf0c8a20571455c77a864"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "0c5f68d856bad97ccefbda4d73d3b5a4188da5e0",
         "sha256": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d25b029098ecd4e03576432533ea56e0d1b1fda689aaf0c8a20571455c77a864"
     }
   }

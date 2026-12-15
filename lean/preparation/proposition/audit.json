@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the lower Lean index is zero and the first prime is 2. The final predicate can be restricted to positive tails.",
+      "clause": "prime-index",
+      "conclusion": "The half-open interval begins at n−1 and ends before n−1+k. This lists primes numbered n through n+k−1.",
+      "definitions": "Printed P_j is manuscript p_j and corresponds to Mathlib Nat.nth Nat.Prime at zero-based position j−1.",
+      "dependencies": "The paper’s p. 3 prime enumeration is implemented by Mathlib Nat.nth Nat.Prime and Finset.Ico.",
+      "hypotheses": "A positive source index ensures n−1 is the intended natural subtraction in the finite interval.",
+      "nonvacuity": "There are infinitely many primes, so every requested index exists and a positive k uses at least one prime.",
+      "quantifiers": "Each positive ordinal n starts a product whose index ranges over exactly the required k consecutive primes.",
+      "scope_and_credit": "This is the enumeration used by Joshua Zelinsky’s general threshold definition and his Conjecture 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded. At n=1 and alpha=2 the one-factor product equals 2 and the two-factor product is 3, so k=2 is the first crossing.",
+      "clause": "least-positive-crossing",
+      "conclusion": "The k factors and the direction of the strict crossing condition correspond to the defining product on p. 3.",
+      "definitions": "Natural sInf of the nonempty set of k with 1 ≤ k and alpha less than the product equals its least element.",
+      "dependencies": "The interpretation uses well-ordering of naturals, divergence of prime reciprocals and Mathlib’s real finite products.",
+      "hypotheses": "Alpha is real and greater than one. Each prime q satisfies q ≥ 2, making the real denominator q−1 positive.",
+      "nonvacuity": "The tail sum of prime reciprocals diverges, and log(q/(q−1)) ≥ 1/q, so a finite threshold is crossed from every fixed start.",
+      "quantifiers": "For any allowed real alpha and positive index n, the minimum ranges over every positive integer candidate length k.",
+      "scope_and_credit": "Page 3 defines the general alpha length, with alpha=2 recovering the historical case linked to Norton [10] and Zelinsky [14].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inputs alpha=1 and C=0 are outside the stated ranges. Alpha can approach one through strictly larger values.",
+      "clause": "real-parameters",
+      "conclusion": "For each permitted pair, there is a tail on which the later length strictly exceeds the earlier length plus C.",
+      "definitions": "Alpha is the same parameter on both length terms and C is the additive real increment.",
+      "dependencies": "This correspondence follows from the target’s explicit real binders, implications and placement of the eventuality.",
+      "hypotheses": "The strict real premises 1 < alpha and 0 < C match both languages and the author’s Conjecture 27.",
+      "nonvacuity": "The pair alpha=2 and C=1 satisfies the premises, and both parameters independently range over nonempty real intervals.",
+      "quantifiers": "The universal binders choose any real alpha above one, then any positive real C, before introducing eventuality.",
+      "scope_and_credit": "The real-parameter scope is Joshua Zelinsky’s 2023 formulation on p. 13, including the historical threshold-two case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Raise the bound to max(1,N) for one-based indexing. The tail includes its first index and all subsequent indices.",
+      "clause": "eventual-cutoff",
+      "conclusion": "The tail property matches the paper’s phrase “for sufficiently large n” through the equivalent quantified cutoff.",
+      "definitions": "Natural atTop is the filter of tails, so its eventual condition is witnessed by one natural cutoff.",
+      "dependencies": "The equivalence uses only Mathlib’s natural atTop filter and the cofinality of the positive natural indices.",
+      "hypotheses": "The real hypotheses precede the eventual condition. The chosen positive cutoff may depend on both alpha and C.",
+      "nonvacuity": "Every natural tail contains arbitrarily large indices, so the eventual predicate imposes a nonvacuous condition.",
+      "quantifiers": "After alpha and C are fixed, natural atTop eventuality asserts the existence of a bound and a property at every index on its tail.",
+      "scope_and_credit": "This is the eventual condition in Conjecture 27. Attainment questions on the following page have distinct coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is excluded. The real casts allow a nonintegral C and preserve the natural-number values of the lengths.",
+      "clause": "strict-first-difference",
+      "conclusion": "The Lean comparison current length plus C < next length expresses the same strict direction as the paper’s a_alpha(n+1) > a_alpha(n)+C.",
+      "definitions": "Both length terms use the same threshold. Their consecutive natural starting indices are n and n+1, and the length values are cast to the reals.",
+      "dependencies": "The target uses the real order and natural-to-real casts. The fixed later theorem has the same comparison of the same lengths.",
+      "hypotheses": "The inequality is required for alpha above one, positive real C and every n on the chosen positive tail.",
+      "nonvacuity": "The finite crossing lengths exist by divergence of prime ratio products. The strict inequality is the substantive claim on their tail.",
+      "quantifiers": "The strict comparison is universal over indices in the tail associated with any admissible real alpha and C.",
+      "scope_and_credit": "Joshua Zelinsky posed the full claim on p. 13 in 2023. The fixed TrureTuring result supplies its later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb317b6afb1ccca28f0a517d7003f3b4313a4d9940af73c99249cdf650fd675f",
+  "repository": "lean4human/L4H-20261210-110917-E0A8-ZelinskyConjecture27NortonThresholdFirstDifferences",
+  "reviewer_operation": "site-review-7xGF9R26TKPeX20ErSdurMAYycSv9envwbBGvL14y2g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete Conjecture 27 on printed p. 13 with the threshold definition on p. 3, the two decoded publication languages, and the frozen manuscript and Lean file. The clauses account for prime enumeration, the minimum strict crossing, the real parameter ranges, the dependent cutoff and the strict comparison of consecutive lengths. The p. 14 attained-value question is separately posed. The later named TrureTuring declaration has separate formal-proof credit.",
+  "source_digest": "f0d1a098d880d9510d3c3f2e46e0436383582f58b2f988e254c6e08eef806785",
+  "target_id": "proposition"
+}
